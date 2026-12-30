@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--bg:#0d1030;--panel:#171b45;--line:#2e3470;--text:#eef0ff;--muted:#a3a8d6;--amber:#ffb547;--teal:#4be3c1}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 80% 0,#262066,var(--bg) 60%) fixed;color:var(--text);font:16px/1.5 Figtree,sans-serif;padding:32px 20px}
+header,main{max-width:1050px;margin:0 auto}
+h1{font:700 clamp(2.6rem,7vw,4.5rem)/1 "Bricolage Grotesque",sans-serif}
+header p,.hint{color:var(--muted)}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:28px}
+canvas{width:100%;border:1px solid var(--line);border-radius:20px;background:#0a0c26;cursor:crosshair}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;background:var(--panel);padding:22px;border-radius:20px}
+label{display:grid;gap:4px;color:var(--muted);font-size:.9rem;min-width:0}
+.wide{grid-column:1/-1}
+input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+input[type=range]{padding:0;border:0;accent-color:var(--amber)}
+output{color:var(--amber);font-weight:600}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button{background:var(--amber);color:#201400;border:0;border-radius:10px;padding:14px;font:600 1.05rem Figtree,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 28px #ffb54766}
+button:disabled{opacity:.6;cursor:wait}
+#result{grid-column:1/-1;background:var(--panel);border-radius:20px;padding:24px}
+h2{font:700 1.8rem "Bricolage Grotesque",sans-serif;margin:16px 0}
+#windows{display:grid;grid-template-columns:repeat(24,1fr);gap:6px}
+#windows i{height:18px;background:var(--line);border-radius:3px;transition:background .4s,box-shadow .4s}
+#windows i.on{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.loading i{animation:blink .8s infinite alternate}
+.loading i:nth-child(3n){animation-delay:.3s}
+.loading i:nth-child(4n){animation-delay:.55s}
+@keyframes blink{to{background:var(--teal)}}
+.row{display:grid;grid-template-columns:130px 1fr 55px;gap:12px;align-items:center;margin:8px 0}
+.track{height:12px;background:var(--bg);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--teal);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row.best .fill{background:var(--amber)}
+@media(max-width:780px){main{grid-template-columns:1fr}#windows{grid-template-columns:repeat(12,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

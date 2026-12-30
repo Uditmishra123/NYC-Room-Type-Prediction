@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Radar: NYC room type predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Room Radar</h1>
+  <p>Drop a pin on New York, describe the listing, and see what kind of room it is.</p>
+</header>
+<main>
+  <section>
+    <canvas id="map" width="600" height="520" aria-label="Map of NYC. Click to set the location."></canvas>
+    <p class="hint">Click a borough dot for a sample spot, or anywhere to fine-tune the pin.</p>
+  </section>
+
+  <form id="form">
+    <label>Borough<select name="neighbourhood_group" id="group"></select></label>
+    <label>Neighbourhood<input name="neighbourhood" id="hood" list="hoods" required><datalist id="hoods"></datalist></label>
+    <label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" required></label>
+    <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label>
+    <label class="wide">Price per night: <output id="priceOut"></output><input name="price" type="range" min="10" max="1000" step="5" value="120"></label>
+    <label class="wide">Days available per year: <output id="availOut"></output><input name="availability_365" type="range" min="0" max="365" value="180"></label>
+    <label>Minimum nights<input name="minimum_nights" type="number" min="1" value="2" required></label>
+    <label>Total reviews<input name="number_of_reviews" type="number" min="0" value="20" required></label>
+    <label>Reviews per month<input name="reviews_per_month" type="number" min="0" step="0.01" value="1.2" required></label>
+    <label>Host's listings<input name="calculated_host_listings_count" type="number" min="0" value="1" required></label>
+    <button class="wide" id="go">Predict room type</button>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <div id="windows" aria-hidden="true"></div>
+    <h2 id="verdict">Waiting for a listing</h2>
+    <div id="bars"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
